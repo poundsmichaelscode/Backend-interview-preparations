@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>60-Day Backend & DevOps Roadmap</title>
+<style>
+:root{--bg:#f6f7f9;--c:#fff;--t:#1a1d23;--m:#5b6472;--b:#dde1e8;--a:#2563eb;--g:#16a34a;--y:#d97706;--r:#dc2626}
+[data-theme=dark]{--bg:#0e1116;--c:#171b22;--t:#e6e8ec;--m:#98a0ad;--b:#2a303a;--a:#60a5fa;--g:#4ade80;--y:#fbbf24;--r:#f87171}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--t);display:flex;min-height:100vh}
+a{color:var(--a)}#side{width:210px;background:var(--c);border-right:1px solid var(--b);padding:12px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+#side h1{font-size:15px;margin:4px 0 10px}#nav button,.btn{display:block;width:100%;text-align:left;background:none;border:0;color:var(--t);padding:8px 10px;border-radius:6px;cursor:pointer;font:inherit}
+#nav button:hover,.btn:hover{background:var(--bg)}#nav button.on{background:var(--a);color:#fff}#nav button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+.btn{display:inline-block;width:auto;border:1px solid var(--b);background:var(--c);margin:2px}.btn.p{background:var(--a);color:#fff;border-color:var(--a)}
+main{flex:1;padding:18px;max-width:1000px;min-width:0}.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat b{display:block;font-size:22px}.m{color:var(--m);font-size:13px}
+.bar{height:8px;background:var(--b);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal button{padding:8px 2px;border:1px solid var(--b);border-radius:6px;background:var(--c);color:var(--t);cursor:pointer;font:inherit}
+.cal .done{background:var(--g);color:#000}.cal .part{background:var(--y);color:#000}.cal .rev{background:var(--r);color:#fff}.cal .today{outline:2px solid var(--a)}
+input,textarea,select{font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--b);border-radius:6px;padding:6px;width:100%}textarea{min-height:60px}
+label.t{display:flex;gap:8px;padding:6px 0;align-items:flex-start}label.t input{width:auto;margin-top:5px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:120px}.chart span{flex:1;background:var(--a);min-height:2px;border-radius:2px 2px 0 0}
+details{border:1px solid var(--b);border-radius:8px;padding:8px 12px;margin:6px 0}summary{cursor:pointer;font-weight:600}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:1px 8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+#top{display:none}@media(max-width:720px){body{display:block}#side{width:auto;height:auto;position:static}#nav{display:flex;flex-wrap:wrap}#nav button{width:auto}}
+@media print{#side,.np{display:none}body{display:block;background:#fff}}
+</style></head><body>
+<aside id="side"><h1>60-Day Backend &amp; DevOps</h1><div class="m" id="mini"></div><nav id="nav" aria-label="Main"></nav>
+<button class="btn" onclick="tm()">Toggle dark/light</button></aside><main id="main" tabindex="-1"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const START=new Date(2026,10,1),DT=["Theory & docs","Hands-on lab","Interview & problem-solving","Notes & content"],MN=[45,90,30,15];
+const PH=[
+["JavaScript Foundations","https://developer.mozilla.org/en-US/docs/Web/JavaScript","MDN JavaScript","Understand how JS runs: scope, closures, prototypes, async.","Whiteboard the event loop; solve 5 async challenges."],
+["TypeScript, Node.js Internals","https://www.typescriptlang.org/docs/handbook/intro.html","TypeScript Handbook","Type-safe code and how Node handles I/O, streams and processes.","Build a typed CLI that streams a large file."],
+["Express, REST, Architecture","https://expressjs.com/","Express docs","Layered REST APIs with Express + TypeScript. Start Project 1.","Layered API with validation, errors, pagination and Swagger."],
+["PostgreSQL, SQL, Prisma","https://www.postgresql.org/docs/current/","PostgreSQL docs","Model data, write advanced SQL, read query plans, use Prisma safely.","Explain an EXPLAIN ANALYZE plan; finish the Project 1 schema."],
+["Auth, Security, Redis, Project 1","https://cheatsheetseries.owasp.org/","OWASP Cheat Sheets","Secure auth, tenant isolation, caching, queues. Ship Project 1.","Project 1 deployed, tested, documented; mock interview."],
+["NestJS Fundamentals","https://docs.nestjs.com/","NestJS docs","Modules, DI, pipes, guards; modular monolith. Start Project 2.","Nest module with DTO validation, guard and tests."],
+["Distributed Systems & Scale","https://redis.io/docs/","Redis docs","Queues, events, WebSockets, resilience patterns.","Order flow that is idempotent and survives retries."],
+["System Design & Architecture","https://martinfowler.com/architecture/","Martin Fowler architecture","Patterns, DDD, CQRS, scaling, trade-offs.","Design 2 systems and defend trade-offs aloud."],
+["DevOps & Cloud","https://docs.docker.com/","Docker docs","Linux, Docker, CI/CD, AWS, Terraform, Kubernetes, monitoring.","Both projects containerized with CI and a cloud deploy."],
+["Hardening, Interviews, Portfolio","https://owasp.org/www-project-api-security/","OWASP API Security","Test, load-test, secure, document, interview.","Final assessment, portfolio review and gap report."]];
+const T=`Variables, data types, operators
+Functions, scope, closures, hoisting
+Arrays, objects, loops, iteration
+Prototypes, classes, ES modules
+Promises and async/await
+Event loop, error handling, debugging
+TypeScript types, interfaces, aliases
+Generics and utility types
+Type narrowing, strict mode, decorators
+Node.js architecture: V8, libuv
+Streams, buffers, fs, process
+HTTP fundamentals, npm, env config
+Express setup with TypeScript, routing
+Middleware and error handling
+Controllers, services, repositories, DI
+Validation, logging, configuration
+Pagination, filtering, API versioning
+OpenAPI/Swagger and clean architecture
+Relational modeling and normalization
+Joins, aggregations, subqueries
+CTEs and window functions
+Transactions, ACID, isolation, locking
+Indexes, EXPLAIN, connection pooling
+Prisma schema, migrations, queries
+Password hashing and JWT
+Sessions, cookies, OAuth 2.0, OIDC
+RBAC and multi-tenant isolation
+OWASP API security, rate limiting, CORS, CSRF
+Redis caching and BullMQ jobs
+Testing, Docker, deploy, mock interview
+NestJS modules, controllers, providers
+NestJS DI, DTOs, pipes
+Guards, interceptors, exception filters
+Config, lifecycle hooks, Prisma in Nest
+Testing NestJS applications
+Modular monolith and Project 2 design
+Redis and queues in NestJS
+Scheduled jobs and event-driven design
+WebSockets and GraphQL basics
+Message brokers and microservices
+Idempotency, retries, circuit breakers
+Concurrency-safe inventory and resilience
+SOLID and design patterns
+Clean and hexagonal architecture, DDD
+CQRS and event sourcing basics
+Load balancing, scaling, API gateway
+Replication, sharding, CAP theorem
+System design interview practice
+Linux, Bash, networking
+DNS, TLS/HTTPS, reverse proxy
+Docker and Docker Compose
+GitHub Actions CI/CD
+AWS IAM, EC2, RDS, S3, VPC, Terraform
+Kubernetes, Prometheus, Grafana, incident response
+Integration and end-to-end testing
+Load testing and DB optimization
+Security audit and monitoring verification
+Architecture docs, README, portfolio
+Mock interviews: system design and STAR behavioral
+Final assessment, portfolio review, gap report`.split("\n");
+const PJ=["","","Project 1 (LeadFlow): implement this topic in the Express API.","Project 1: apply this to the LeadFlow Prisma schema and queries.","Project 1: build, test and ship this feature.","Project 2 (Commerce): apply this in a NestJS module.","Project 2: apply this to orders, inventory and queues.","Write an ADR for Project 1 or 2 using this topic.","Apply this to both projects (containers, CI, cloud).","Harden Project 2 and review both projects."];
+const SK=["JavaScript","TypeScript/Node","Express/REST","SQL/Prisma","Auth/Security","NestJS","Distributed","System Design","DevOps/Cloud","Production"];
+const M1=["Architecture diagram + folder structure","Prisma schema: orgs, users, leads, customers, pipelines, opportunities, activities, audit logs","Auth + RBAC + tenant-isolation middleware","CRUD endpoints with pagination/filtering","OpenAPI documentation","Redis cache + background jobs","Audit logs, dashboards, notifications","Tests on services and routes","Docker Compose + GitHub Actions CI","Deploy + README + production checklist"];
+const M2=["Modular monolith design + ADRs","Prisma schema: products, inventory, orders, payments","Auth + RBAC guards","Products and inventory with row-level locking","Idempotent order creation","Mock payments + refunds","Queues, events, notifications","WebSocket order status + Redis cache","Jest tests + CI","AWS deploy, monitoring, README, microservice evolution notes"];
+const LIB=[["MDN JavaScript","https://developer.mozilla.org/en-US/docs/Web/JavaScript"],["TypeScript Handbook","https://www.typescriptlang.org/docs/handbook/intro.html"],["Node.js docs","https://nodejs.org/en/learn"],["Express","https://expressjs.com/"],["NestJS","https://docs.nestjs.com/"],["PostgreSQL","https://www.postgresql.org/docs/current/"],["Prisma","https://www.prisma.io/docs"],["Redis","https://redis.io/docs/"],["OWASP Cheat Sheets","https://cheatsheetseries.owasp.org/"],["OWASP API Security","https://owasp.org/www-project-api-security/"],["Docker","https://docs.docker.com/"],["AWS documentation","https://docs.aws.amazon.com/"],["Terraform","https://developer.hashicorp.com/terraform/docs"],["Kubernetes","https://kubernetes.io/docs/home/"],["Jest","https://jestjs.io/docs/getting-started"],["GitHub Actions","https://docs.github.com/en/actions"],["Martin Fowler architecture","https://martinfowler.com/architecture/"],["freeCodeCamp (YouTube)","https://www.youtube.com/@freecodecamp"],["Traversy Media (YouTube)","https://www.youtube.com/@TraversyMedia"],["The Net Ninja (YouTube)","https://www.youtube.com/@NetNinja"],["Hussein Nasser (YouTube)","https://www.youtube.com/@hnasr"],["ByteByteGo (YouTube)","https://www.youtube.com/@ByteByteGo"],["TechWorld with Nana (YouTube)","https://www.youtube.com/@TechWorldwithNana"]];
+const SQ=["Not Started","Learning","Confident","Needs Revision"],CS=["Idea","Scripted","Recorded","Edited","Published"];
+const dd=i=>new Date(2026,10,1+i),fd=i=>dd(i).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}),ph=i=>Math.floor(i/6);
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q),gs=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+const QS=[];T.forEach((t,i)=>{const p=ph(i),df=p<3?"Foundation":p<7?"Intermediate":"Senior";[[`Explain "${t}" and describe how it fails in production.`,"Define it, give a concrete example, name a failure mode, state how you detect and fix it."],[`What trade-offs do you weigh when applying "${t}" in a multi-tenant API?`,"Compare at least two options, tie each to scale, cost, security and team complexity, then commit to one."],[`Debugging scenario: a bug related to "${t}" reaches production. How do you find the root cause?`,"Reproduce, read logs/metrics, form hypotheses, isolate, fix, add a test, write a short post-incident note."]].forEach((x,j)=>QS.push({id:i*3+j,i,c:PH[p][0],d:df,q:x[0],g:x[1]}))});
+const K="roadmap60";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+["d","q","c","m","w"].forEach(k=>S[k]=S[k]||{});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert("Could not save. Export JSON now.")}upd()};
+const D=i=>S.d[i]||(S.d[i]={t:[0,0,0,0],n:"",h:"",l:"",ch:"",rv:"",ex:"",gh:"",rev:0});
+const dn=i=>(S.d[i]?S.d[i].t.reduce((a,b)=>a+(b?1:0),0):0),pc=(a,b)=>b?Math.round(a/b*100):0,bar=p=>`<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`;
+const cur=()=>Math.max(0,Math.min(59,Math.floor((new Date().setHours(0,0,0,0)-START)/864e5)));
+const tot=()=>{let a=0;for(let i=0;i<60;i++)a+=dn(i);return a},hrs=()=>Object.values(S.d).reduce((a,d)=>a+(parseFloat(d.h)||0),0);
+const mp=(k,L)=>pc((S.m[k]||[]).filter(Boolean).length,L.length);
+const streak=()=>{let i=cur();if(dn(i)<4)i--;let n=0;while(i>=0&&dn(i)==4){n++;i--}return n};
+function upd(){$("#mini").textContent=`Day ${cur()+1}/60 · ${pc(tot(),240)}% done`}
+let V="dash",A=0,F={c:"",d:"",s:"",q:""},R="";
+const NAV=[["dash","Dashboard"],["cal","Calendar"],["day","Today / Day"],["ph","Phases"],["pr","Projects"],["iv","Interview Bank"],["rs","Resources"],["ct","Content"],["an","Analytics"],["rw","Review &amp; Revision"],["data","Data &amp; Backup"]];
+function go(v,a){V=v;if(a!==undefined)A=a;render()}
+function render(){$("#nav").innerHTML=NAV.map(([k,l])=>`<button class="${k==V?"on":""}" onclick="go('${k}')">${l}</button>`).join("");$("#main").innerHTML=VW[V]();if(V=="iv")rq();if(V=="rs")rr();window.scrollTo(0,0);upd()}
+function tm(){const h=document.documentElement,d=h.dataset.theme=="dark"?"light":"dark";h.dataset.theme=d;try{localStorage.setItem(K+"th",d)}catch(e){}}
+try{const t=localStorage.getItem(K+"th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}
+function tg(i,k,v){D(i).t[k]=v?1:0;save();render()}
+function fin(i,v){D(i).t=[v,v,v,v];save();render()}
+function fv(i,f,v){D(i)[f]=v;save()}
+function chk(k,j,v){(S.m[k]=S.m[k]||[])[j]=v?1:0;save();render()}
+function pf(k,f,v){S.m[k+f]=v;save()}
+const VW={
+dash(){const c=cur(),dn_=[...Array(60).keys()].filter(i=>dn(i)==4).length,ir=QS.filter(q=>S.q[q.id]=="Confident").length;
+return`<h2>60-Day Backend Engineering &amp; DevOps Roadmap</h2><p class="m">1 Nov 2026 to 30 Dec 2026 · 3h/day · 180 planned hours</p>
+<div class="grid">${[["Current day",`${c+1} / 60`],["Days completed",dn_],["Overall progress",pc(tot(),240)+"%"],["Tasks done / left",`${tot()} / ${240-tot()}`],["Planned / actual hours",`180 / ${hrs().toFixed(1)}`],["Streak",streak()+" days"],["Interview readiness",pc(ir,QS.length)+"%"]].map(x=>`<div class="card stat"><span class="m">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>
+<button class="btn p" onclick="go('day',${c})">Open today's plan</button>
+<div class="card"><h3>Phase progress</h3>${PH.map((p,i)=>{let a=0;for(let d=i*6;d<i*6+6;d++)a+=dn(d);return`<div>${i+1}. ${p[0]} — ${pc(a,24)}%${bar(pc(a,24))}</div>`}).join("")}</div>
+<div class="card"><h3>Projects</h3>Project 1 LeadFlow — ${mp("p1",M1)}%${bar(mp("p1",M1))}Project 2 Commerce — ${mp("p2",M2)}%${bar(mp("p2",M2))}</div>`},
+cal(){const off=START.getDay(),c=cur();return`<h2>Calendar</h2><p class="m">Green = complete, amber = partial, red = revise, blue outline = today. Weeks start Sunday.</p><div class="cal" role="grid">${"SMTWTFS".split("").map(x=>`<b class="m">${x}</b>`).join("")}${"<span></span>".repeat(off)}${[...Array(60).keys()].map(i=>{const n=dn(i),cl=(D(i).rev?"rev":n==4?"done":n?"part":"")+(i==c?" today":"");return`<button class="${cl}" onclick="go('day',${i})" aria-label="Day ${i+1}, ${fd(i)}">${dd(i).getDate()}<br><small>D${i+1}</small></button>`}).join("")}</div>`},
+day(){const i=A,p=ph(i),d=D(i),t=T[i],qs=QS.filter(q=>q.i==i),ci=`Day ${i+1} of my backend journey: ${t} explained simply`;
+return`<h2>Day ${i+1} · ${fd(i)}</h2><p><span class="tag">Phase ${p+1}: ${PH[p][0]}</span></p><div class="card"><h3>${t}</h3><p class="m">Objective: ${PH[p][3]}</p>
+${DT.map((l,k)=>{const tx=[`Study ${t}. Read the relevant ${PH[p][2]} section; list 5 concepts you must be able to explain.`,`Lab: build or practice ${t} in code. ${PJ[p]} Deliverable: a commit on GitHub with a short README note.`,`Answer the 3 interview questions below aloud, then do one challenge: implement or diagram ${t} from memory.`,`Write notes. Content idea: ${ci}.`][k];return`<label class="t"><input type="checkbox" ${d.t[k]?"checked":""} onchange="tg(${i},${k},this.checked)"><span><b>${l}</b> (${MN[k]} min)<br>${tx}</span></label>`}).join("")}
+<button class="btn p" onclick="fin(${i},1)">Mark day complete</button><button class="btn" onclick="fin(${i},0)">Undo all</button>
+<label><input type="checkbox" style="width:auto" ${d.rev?"checked":""} onchange="fv(${i},'rev',this.checked?1:0);render()"> Flag for revision</label></div>
+<div class="card"><h3>Resources</h3><a href="${PH[p][1]}" target="_blank" rel="noopener">${PH[p][2]} (official docs)</a> · <a href="${yt(t+" tutorial")}" target="_blank" rel="noopener">YouTube search</a> · <a href="${gs(t+" backend engineering guide")}" target="_blank" rel="noopener">Article search</a></div>
+<div class="card"><h3>Interview questions</h3>${qs.map(q=>`<details><summary>${esc(q.q)}</summary><p>${q.g}</p><select onchange="S.q[${q.id}]=this.value;save()" aria-label="Status">${SQ.map(s=>`<option ${S.q[q.id]==s?"selected":""}>${s}</option>`).join("")}</select></details>`).join("")}</div>
+<div class="card"><h3>Log</h3><div class="row"><div>Actual hours<input type="number" min="0" max="24" step="0.25" value="${esc(d.h)}" oninput="fv(${i},'h',this.value)"></div><div>GitHub commit/repo link<input value="${esc(d.gh)}" oninput="fv(${i},'gh',this.value)"></div><div>Coding exercise done<input value="${esc(d.ex)}" oninput="fv(${i},'ex',this.value)"></div></div>
+${[["n","Notes"],["l","What I learned"],["ch","Challenges"],["rv","Subjects to revisit"]].map(([f,l])=>`<p>${l}<textarea oninput="fv(${i},'${f}',this.value)">${esc(d[f])}</textarea></p>`).join("")}</div>
+<button class="btn" ${i?"":"disabled"} onclick="go('day',${i-1})">← Previous</button><button class="btn" ${i<59?"":"disabled"} onclick="go('day',${i+1})">Next →</button>`},
+ph(){return`<h2>Phases</h2>${PH.map((p,k)=>{let a=0;for(let d=k*6;d<k*6+6;d++)a+=dn(d);return`<details><summary>Phase ${k+1}: ${p[0]} (days ${k*6+1}-${k*6+6}) — ${pc(a,24)}%</summary>${bar(pc(a,24))}<p><b>Objective:</b> ${p[3]}</p><p><b>Exit assessment:</b> ${p[4]}</p><p><b>Core topics:</b></p>${T.slice(k*6,k*6+6).map((t,j)=>`<div><button class="btn" onclick="go('day',${k*6+j})">Day ${k*6+j+1} · ${fd(k*6+j).split(" ").slice(1,3).join(" ")}</button> ${t} ${dn(k*6+j)==4?"✔":""}</div>`).join("")}</details>`}).join("")}`},
+pr(){const blk=(k,n,L,spec)=>`<div class="card"><h3>${n}</h3><p class="m">${spec}</p>${mp(k,L)}% complete${bar(mp(k,L))}${L.map((l,j)=>`<label class="t"><input type="checkbox" ${(S.m[k]||[])[j]?"checked":""} onchange="chk('${k}',${j},this.checked)"><span>${l}</span></label>`).join("")}
+<div class="row"><div>Repository<input value="${esc(S.m[k+"r"])}" oninput="pf('${k}','r',this.value)"></div><div>Deployment URL<input value="${esc(S.m[k+"d"])}" oninput="pf('${k}','d',this.value)"></div><div>Test status<select onchange="pf('${k}','t',this.value)">${["Not run","Failing","Passing"].map(s=>`<option ${S.m[k+"t"]==s?"selected":""}>${s}</option>`).join("")}</select></div></div></div>`;
+return`<h2>Projects</h2>${blk("p1","Project 1 · LeadFlow Enterprise CRM &amp; Sales Pipeline API (Express + TypeScript, days 13-30)",M1,"Stack: Node, Express, TypeScript, PostgreSQL, Prisma, Redis, JWT + RBAC, OpenAPI, Vitest/Jest, Docker, GitHub Actions. Definition of done: multi-tenant isolation proven by tests, CI green, deployed, README with diagram.")}${blk("p2","Project 2 · Enterprise Commerce &amp; Order Management Platform (NestJS + TypeScript, days 31-60)",M2,"Stack: NestJS, PostgreSQL, Prisma, Redis, queues, events, WebSockets, Jest, Docker, GitHub Actions, AWS. Start as a modular monolith. Definition of done: no overselling under concurrent load, idempotent orders, CI green, deployed with monitoring.")}`},
+iv(){return`<h2>Interview Question Bank</h2><p class="m">${QS.length} questions from the daily topics. Answer guidance is a framework: expand with your own project examples.</p><div class="row"><select onchange="F.c=this.value;rq()"><option value="">All categories</option>${PH.map(p=>`<option>${p[0]}</option>`).join("")}</select><select onchange="F.d=this.value;rq()"><option value="">All levels</option><option>Foundation</option><option>Intermediate</option><option>Senior</option></select><select onchange="F.s=this.value;rq()"><option value="">All statuses</option>${SQ.map(s=>`<option>${s}</option>`).join("")}</select><input placeholder="Search" aria-label="Search questions" oninput="F.q=this.value;rq()"></div><p id="qc" class="m"></p><div id="ql"></div>`},
+rs(){return`<h2>Resources</h2><input placeholder="Search resources" aria-label="Search" oninput="R=this.value;rr()"><div id="rl"></div>`},
+ct(){return`<h2>Content Tracker</h2><p class="m">Keep it short: 15 minutes daily. Position it as documenting your learning, not claiming expertise.</p>${T.map((t,i)=>{const d=D(i);return`<details><summary>Day ${i+1}: ${t} — ${d.cs||"Idea"}</summary><p>Idea: "Day ${i+1}: ${t} explained simply". Talking points: the problem it solves, one code example, one mistake I made. Caption: Day ${i+1} of learning backend engineering in public: ${t}. #backend #nodejs #typescript</p><div class="row"><select onchange="fv(${i},'cs',this.value);render()">${CS.map(s=>`<option ${(d.cs||"Idea")==s?"selected":""}>${s}</option>`).join("")}</select><input placeholder="Published link" value="${esc(d.cl)}" oninput="fv(${i},'cl',this.value)"></div></details>`}).join("")}`},
+an(){const mx=Math.max(1,...[...Array(60).keys()].map(i=>parseFloat(D(i).h)||0));return`<h2>Analytics</h2><div class="card"><h3>Daily study hours (day 1 to 60)</h3><div class="chart">${[...Array(60).keys()].map(i=>`<span title="Day ${i+1}: ${D(i).h||0}h" style="height:${Math.max(2,(parseFloat(D(i).h)||0)/mx*100)}%"></span>`).join("")}</div></div>
+<div class="card"><h3>Weekly completion</h3>${[...Array(9).keys()].map(w=>{let a=0,n=0;for(let i=w*7;i<Math.min(60,w*7+7);i++){a+=dn(i);n+=4}return`<div>Week ${w+1}: ${pc(a,n)}%${bar(pc(a,n))}</div>`}).join("")}</div>
+<div class="card"><h3>Skills coverage</h3>${SK.map((s,k)=>{let a=0;for(let d=k*6;d<k*6+6;d++)a+=dn(d);return`<div>${s}: ${pc(a,24)}%${bar(pc(a,24))}</div>`}).join("")}<div>Project 1: ${mp("p1",M1)}%${bar(mp("p1",M1))}</div><div>Project 2: ${mp("p2",M2)}%${bar(mp("p2",M2))}</div></div>`},
+rw(){const w=A<9?A:0,r=S.w[w]||(S.w[w]={}),rv=[...Array(60).keys()].filter(i=>D(i).rev||D(i).rv);return`<h2>Weekly Review</h2><select onchange="A=+this.value;render()" aria-label="Week">${[...Array(9).keys()].map(k=>`<option value="${k}" ${k==w?"selected":""}>Week ${k+1} (days ${k*7+1}-${Math.min(60,k*7+7)})</option>`).join("")}</select>
+${[["a","Achievements"],["g","Gaps"],["d","Difficult concepts"],["c","Interview confidence (1-10 and why)"],["n","Next-week priorities"]].map(([f,l])=>`<p>${l}<textarea oninput="S.w[${w}].${f}=this.value;save()">${esc(r[f])}</textarea></p>`).join("")}
+<h2>Revision List</h2>${rv.length?rv.map(i=>`<div class="card"><button class="btn" onclick="go('day',${i})">Day ${i+1}: ${T[i]}</button> ${D(i).rev?'<span class="tag">flagged</span>':""}<br>${esc(D(i).rv)}</div>`).join(""):'<p class="m">Nothing flagged yet. Flag a day or add "subjects to revisit" in a day log.</p>'}`},
+data(){return`<h2>Data &amp; Backup</h2><div class="card"><p>Progress is saved in this browser's localStorage, on this device only. Clearing site data or switching browsers loses it, so export a JSON backup regularly (weekly is sensible).</p><button class="btn p" onclick="ex()">Export JSON</button><label class="btn">Import JSON<input type="file" accept=".json" hidden onchange="im(this.files[0])"></label><button class="btn" onclick="print()">Print / save progress report</button><button class="btn" style="color:var(--r)" onclick="rs_()">Reset all progress</button></div>`}};
+function rq(){const q=F.q.toLowerCase(),L=QS.filter(x=>(!F.c||x.c==F.c)&&(!F.d||x.d==F.d)&&(!F.s||(S.q[x.id]||"Not Started")==F.s)&&(!q||x.q.toLowerCase().includes(q)));$("#qc").textContent=L.length+" questions";$("#ql").innerHTML=L.map(x=>`<details><summary>${esc(x.q)} <span class="tag">${x.d}</span> <span class="tag">${x.c}</span></summary><p><b>Guidance:</b> ${x.g}</p><p class="m">Follow-up: what would change at 10x scale? Common mistake: answering with definitions only and no production example.</p><select onchange="S.q[${x.id}]=this.value;save()" aria-label="Status">${SQ.map(s=>`<option ${(S.q[x.id]||"Not Started")==s?"selected":""}>${s}</option>`).join("")}</select></details>`).join("")}
+function rr(){const q=R.toLowerCase(),L=[...LIB,...PH.map(p=>[p[2]+" (phase: "+p[0]+")",p[1]]),...T.map(t=>["YouTube search: "+t,yt(t+" tutorial")])].filter(x=>!q||x[0].toLowerCase().includes(q));$("#rl").innerHTML=L.map(x=>`<div><a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a></div>`).join("")}
+function ex(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="roadmap-progress-"+new Date().toISOString().slice(0,10)+".json";a.click()}
+function im(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(typeof o!="object"||!o.d)throw 0;if(confirm("Replace current progress with this file?")){S=o;["d","q","c","m","w"].forEach(k=>S[k]=S[k]||{});save();render()}}catch(e){alert("Invalid progress file.")}};r.readAsText(f)}
+function rs_(){if(confirm("Reset ALL progress? Export a backup first. This cannot be undone.")&&confirm("Really delete everything?")){S={d:{},q:{},c:{},m:{},w:{}};save();render()}}
+A=cur();render();
+</script></body></html>
